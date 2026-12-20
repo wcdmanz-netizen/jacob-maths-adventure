@@ -3,182 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Kapai's Great Maths Adventure</title>
+<title>Kapai Obby: Maths Adventure</title>
 <style>
-:root{--ink:#17324f;--sun:#ffd166;--berry:#ef476f;--card:#fffdf7}
-*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(#8fd3ff,#dff6ff 45%,#b9e7a8);min-height:100vh}
-main{max-width:1020px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-.badge{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:950;box-shadow:0 4px 0 var(--ink)}
-h1{font-size:clamp(1.9rem,6vw,3.6rem);line-height:.95;margin:12px 0 4px}.sub{font-weight:800;margin:0 0 12px}
-.objective{background:var(--card);border:4px solid var(--ink);border-radius:22px;padding:12px 16px;font-size:1.15rem;font-weight:950;box-shadow:0 6px 0 rgba(23,50,79,.25);margin-bottom:12px}
-.worldWrap{position:relative;border:4px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:0 8px 0 rgba(23,50,79,.3);background:#8ed081}
-canvas{display:block;width:100%;height:min(68vh,620px);touch-action:none}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
-.help{font-weight:850;background:rgba(255,255,255,.85);border:3px solid var(--ink);border-radius:18px;padding:10px 14px}
-button{font:inherit;cursor:pointer;border:3px solid var(--ink);border-radius:18px;padding:13px 16px;font-weight:950;background:#fff;box-shadow:0 5px 0 var(--ink)}button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}button:disabled{opacity:.55}
-.primary{background:var(--sun);font-size:1.1rem}.tool{background:#dff3ff}
-.modal{position:fixed;inset:0;background:rgba(23,50,79,.55);display:none;place-items:center;padding:16px;z-index:20}.modal.open{display:grid}
-.card{background:var(--card);border:4px solid var(--ink);border-radius:30px;padding:clamp(18px,4vw,32px);box-shadow:0 10px 0 rgba(0,0,0,.3);text-align:center;max-width:820px;width:100%;max-height:92vh;overflow:auto}
-.speech{background:#eaf7ff;border:3px solid var(--ink);border-radius:22px;padding:13px;font-size:1.1rem;font-weight:850}
-.mode{display:inline-block;margin-top:18px;background:var(--sun);border:3px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:950;text-transform:uppercase}
-.question{font-size:clamp(1.8rem,6vw,3.1rem);font-weight:1000;margin:14px 0 6px}.story{font-size:1.15rem;font-weight:750}
-.stage{min-height:170px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:15px;margin:16px 0}
-.plate{background:#eaf7ff;border:3px dashed #118ab2;border-radius:50%;width:140px;height:140px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;padding:15px;gap:2px}.plate b{width:100%}
-.item{font-size:1.5rem}.pile{font-size:1.65rem;letter-spacing:3px}.grid{display:grid;gap:7px;justify-content:center}.cell{width:42px;height:42px;border-radius:10px;background:#e8eef4;border:3px solid #b8c7d4}.cell.on{background:#7bc96f;border-color:var(--ink)}
-.array{display:grid;gap:8px;justify-content:center}.dot{width:30px;height:30px;border-radius:50%;background:var(--berry);border:3px solid var(--ink)}
-.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.answer{font-size:2rem}.answer.good{background:#c9f2c2}.answer.bad{background:#ffd6df;animation:shake .35s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin-top:15px}.feedback{font-size:1.2rem;font-weight:950;min-height:1.6em;margin-top:14px}
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}.confetti i{position:absolute;top:-30px;font-size:28px;animation:fall 1.9s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-footer{text-align:center;font-weight:800;padding:16px}@media(max-width:600px){.answers{grid-template-columns:1fr}.plate{width:110px;height:110px}.cell{width:34px;height:34px}canvas{height:62vh}}
+:root{--ink:#17233f;--sun:#ffd166;--pink:#ff4d8d;--cyan:#22d3ee;--lime:#a3e635}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#7dd3fc}
+#app{position:fixed;inset:0}canvas{display:block}
+.hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;z-index:5;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.94);border:3px solid var(--ink);border-radius:999px;padding:9px 15px;font-weight:1000;box-shadow:0 5px 0 var(--ink)}
+.title{font-size:clamp(1rem,3vw,1.35rem)}
+.objective{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(23,35,63,.92);color:white;border:3px solid white;border-radius:20px;padding:11px 18px;font-weight:1000;text-align:center;max-width:min(92vw,760px);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.question{position:fixed;top:138px;left:50%;transform:translateX(-50%);z-index:5;background:var(--sun);border:4px solid var(--ink);border-radius:24px;padding:12px 22px;font-size:clamp(1.5rem,5vw,2.7rem);font-weight:1000;box-shadow:0 7px 0 var(--ink);display:none;text-align:center}
+.toast{position:fixed;bottom:118px;left:50%;transform:translateX(-50%);z-index:6;background:white;border:3px solid var(--ink);border-radius:18px;padding:10px 16px;font-weight:1000;display:none;box-shadow:0 5px 0 var(--ink);text-align:center;max-width:92vw}
+.controls{position:fixed;inset:auto 0 0 0;z-index:7;display:flex;justify-content:space-between;align-items:flex-end;padding:18px;pointer-events:none}
+.joy{width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.85);position:relative;pointer-events:auto;touch-action:none}
+.knob{width:58px;height:58px;border-radius:50%;background:white;border:3px solid var(--ink);position:absolute;left:37px;top:37px;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 5px 0 var(--ink)}
+.buttons{display:flex;gap:12px;align-items:flex-end;pointer-events:auto}
+button{font:inherit;cursor:pointer;border:3px solid var(--ink);border-radius:20px;padding:14px 18px;font-weight:1000;background:white;box-shadow:0 6px 0 var(--ink)}button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.jump{width:96px;height:96px;border-radius:50%;background:var(--lime);font-size:1.15rem}.emote{background:var(--pink);color:white}
+.shop{position:fixed;right:12px;top:138px;z-index:6;display:flex;flex-direction:column;gap:8px}.shop button{padding:9px 12px;border-radius:999px}
+.start{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(rgba(34,211,238,.25),rgba(163,230,53,.35));padding:18px}
+.card{background:rgba(255,253,247,.97);border:5px solid var(--ink);border-radius:34px;padding:clamp(22px,5vw,42px);text-align:center;max-width:720px;box-shadow:0 12px 0 rgba(0,0,0,.25)}
+.card h1{font-size:clamp(2.4rem,9vw,5rem);line-height:.9;margin:8px 0}.card p{font-size:1.2rem;font-weight:850}.big{font-size:4.5rem}.play{background:var(--lime);font-size:1.5rem;padding:18px 34px;border-radius:999px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}.confetti i{position:absolute;top:-30px;font-size:30px;animation:fall 1.9s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(max-width:650px){.objective{top:118px}.question{top:190px}.shop{top:auto;bottom:170px}.joy{width:116px;height:116px}.knob{left:29px;top:29px}.jump{width:84px;height:84px}}
 </style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<main>
-<div class="top">
-<div class="badge">🥝 Kapai's Great Maths Adventure</div>
-<div class="badge">⭐ <span id="stars">0</span> &nbsp; 🍇 <span id="berries">0</span> &nbsp; 🔥 <span id="streak">0</span></div>
-<button class="badge" id="soundBtn" onclick="toggleSound()">🔊 Sound on</button>
+<div id="app"></div>
+<div class="hud">
+<div class="pill title">🥝 Kapai Obby</div>
+<div class="pill">🪙 <span id="coins">0</span> &nbsp; ⭐ <span id="stars">0</span> &nbsp; 🏁 <span id="level">1/9</span></div>
+<button class="pill" id="soundBtn" onclick="toggleSound()">🔊</button>
 </div>
-<h1>Walk Kapai through Aotearoa!</h1>
-<p class="sub">Explore the world, collect berries, meet Kapai's mates, and solve maths clues to unlock the track.</p>
-<div class="objective" id="objective">🎯 Objective: Walk Kapai to the glowing whale clue.</div>
-<div class="worldWrap"><canvas id="game" width="960" height="620"></canvas></div>
-<div class="controls">
-<div class="help">⌨️ Arrow keys or WASD &nbsp;•&nbsp; 👆 Tap where Kapai should walk &nbsp;•&nbsp; 🕹️ Drag to steer</div>
-<button class="primary" onclick="talk()">💬 Talk / solve clue</button>
-</div>
-<footer>Made with aroha for Jacob. No timers. Wrong answers are just clues.</footer>
-</main>
-
-<div class="modal" id="modal">
-<section class="card">
-<div class="speech" id="speech"></div>
-<div class="mode" id="mode"></div>
+<div class="objective" id="objective">Run, jump, collect coins, and reach the first maths gate!</div>
 <div class="question" id="question"></div>
-<p class="story" id="story"></p>
-<div class="stage" id="stage"></div>
-<div class="answers" id="answers"></div>
-<div class="tools" id="tools"></div>
-<p class="feedback" id="feedback"></p>
-</section>
+<div class="toast" id="toast"></div>
+<div class="shop">
+<button onclick="skin(0x8b5a2b,'Classic Kapai')">🥝 Classic</button>
+<button onclick="skin(0xff4d8d,'Pink Kapai',30)">💖 Pink 30🪙</button>
+<button onclick="skin(0x22d3ee,'Galaxy Kapai',60)">🌌 Galaxy 60🪙</button>
+<button onclick="skin(0xffd166,'Golden Kapai',100)">👑 Golden 100🪙</button>
+</div>
+<div class="controls">
+<div class="joy" id="joy"><div class="knob" id="knob">🕹️</div></div>
+<div class="buttons"><button class="emote" onclick="emote()">💃 Emote</button><button class="jump" id="jumpBtn">⬆️<br>JUMP</button></div>
+</div>
+<div class="start" id="start">
+<div class="card">
+<div class="big">🥝🏃💨</div>
+<h1>Kapai Obby!</h1>
+<p>Run and jump through the blocky world. Collect coins, bounce on pads, choose the right maths door, unlock skins, and reach the whānau picnic!</p>
+<p>⌨️ WASD / arrows + SPACE &nbsp;•&nbsp; 📱 Joystick + JUMP</p>
+<button class="play" onclick="startGame()">▶ PLAY</button>
+</div>
 </div>
 <div class="confetti" id="confetti"></div>
 
-<script>
+<script type="module">
+import * as THREE from 'three';
 const $=id=>document.getElementById(id),rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,shuffle=a=>a.sort(()=>Math.random()-.5);
-const canvas=$('game'),ctx=canvas.getContext('2d');
-const WORLD={w:1900,h:1150};
-const quests=[
-{x:360,y:300,icon:'🐋',place:'Kaikōura',mate:'Tamatea',type:'multiply',label:'the glowing whale clue'},
-{x:720,y:210,icon:'♨️',place:'Thermal pools',mate:'Pipi',type:'divide',label:'Pipi at the thermal pools'},
-{x:1080,y:360,icon:'🪂',place:'Queenstown',mate:'Uncle Slim',type:'square',label:'Uncle Slim near the bungy'},
-{x:1420,y:220,icon:'🐦',place:'Native bush',mate:'a fantail',type:'multiply',label:'the fantail in the bush'},
-{x:1640,y:560,icon:'🐚',place:'The beach',mate:'Pipi',type:'missing',label:'Pipi at the beach'},
-{x:1280,y:760,icon:'🐟',place:'The awa',mate:'Tamatea',type:'divide',label:'Tamatea by the awa'},
-{x:880,y:880,icon:'⛵',place:'City of Sails',mate:'Uncle Slim',type:'square',label:'Uncle Slim by the boats'},
-{x:470,y:760,icon:'🦉',place:'Night forest',mate:'a ruru',type:'missing',label:'the ruru in the night forest'},
-{x:250,y:1020,icon:'🧺',place:'Whānau picnic',mate:'everyone',type:'boss',label:'the whānau picnic'}];
-const trees=[];for(let i=0;i<90;i++)trees.push({x:rand(40,WORLD.w-40),y:rand(40,WORLD.h-40),icon:['🌲','🌳','🌿','🌴'][rand(0,3)],s:rand(34,58)});
-const houses=[{x:180,y:180,icon:'🏠'},{x:980,y:620,icon:'🏡'},{x:1580,y:900,icon:'🏠'},{x:620,y:980,icon:'⛺'}];
-let berries=[];function scatterBerries(){berries=[];for(let i=0;i<36;i++)berries.push({x:rand(60,WORLD.w-60),y:rand(60,WORLD.h-60),taken:false})}scatterBerries();
-let player={x:150,y:430,speed:4.2,dir:1,moving:false};
-let target=null,keys={},questIndex=0,stars=0,berryCount=0,streak=0,current=null,dealt=0,rows=0,answered=false,sound=true,modalOpen=false,finished=false;
-try{let s=JSON.parse(localStorage.getItem('kapaiWalkAdventure'));if(s){stars=s.stars||0}}catch(e){}
-function save(){localStorage.setItem('kapaiWalkAdventure',JSON.stringify({stars}))}
-function hud(){$('stars').textContent=stars;$('berries').textContent=berryCount;$('streak').textContent=streak;
- $('objective').textContent=finished?'🏆 Objective complete: Kapai reached the whānau picnic!':`🎯 Objective ${questIndex+1}/${quests.length}: Walk Kapai to ${quests[questIndex].label}. Follow the golden arrow.`;}
-function beep(ok=true){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:220;g.gain.setValueAtTime(.1,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.3);o.start();o.stop(c.currentTime+.3)}catch(e){}}
-function toggleSound(){sound=!sound;$('soundBtn').textContent=sound?'🔊 Sound on':'🔇 Sound off'}
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e')talk()});
-addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-function pointerPos(e){let r=canvas.getBoundingClientRect(),cam=camera();return{x:(e.clientX-r.left)*(canvas.width/r.width)+cam.x,y:(e.clientY-r.top)*(canvas.height/r.height)+cam.y}}
-let dragging=false;
-canvas.addEventListener('pointerdown',e=>{dragging=true;target=pointerPos(e);canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(dragging)target=pointerPos(e)});
-canvas.addEventListener('pointerup',()=>dragging=false);
-function camera(){return{x:Math.max(0,Math.min(WORLD.w-canvas.width,player.x-canvas.width/2)),y:Math.max(0,Math.min(WORLD.h-canvas.height,player.y-canvas.height/2))}}
-function update(){
- if(modalOpen)return;
- let dx=0,dy=0;
- if(keys.arrowleft||keys.a)dx--;if(keys.arrowright||keys.d)dx++;if(keys.arrowup||keys.w)dy--;if(keys.arrowdown||keys.s)dy++;
- if(dx||dy){target=null;let m=Math.hypot(dx,dy);dx/=m;dy/=m}
- else if(target){let tx=target.x-player.x,ty=target.y-player.y,d=Math.hypot(tx,ty);if(d<8){target=null}else{dx=tx/d;dy=ty/d}}
- player.moving=!!(dx||dy);
- if(player.moving){player.x=Math.max(35,Math.min(WORLD.w-35,player.x+dx*player.speed));player.y=Math.max(45,Math.min(WORLD.h-35,player.y+dy*player.speed));if(dx)player.dir=dx>0?1:-1}
- berries.forEach(b=>{if(!b.taken&&Math.hypot(b.x-player.x,b.y-player.y)<42){b.taken=true;berryCount++;if(berryCount%10===0){stars++;save();confetti()}$('objective').textContent=berryCount%10===0?'⭐ 10 berries collected = 1 bonus star!':`🍇 Berry collected! ${berryCount} berries.`;beep();setTimeout(hud,1400);hud()}});
- let q=quests[questIndex];
- if(q&&Math.hypot(q.x-player.x,q.y-player.y)<78&&!finished)openQuest();
+let coins=0,stars=0,gateIndex=0,playing=false,sound=true,emoteUntil=0,current=null,gateOpen=false;
+try{let s=JSON.parse(localStorage.getItem('kapaiObby'));if(s){coins=s.coins||0;stars=s.stars||0}}catch(e){}
+function save(){localStorage.setItem('kapaiObby',JSON.stringify({coins,stars}))}
+function hud(){$('coins').textContent=coins;$('stars').textContent=stars;$('level').textContent=Math.min(gateIndex+1,9)+'/9'}
+function toast(msg,ms=2200){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',ms)}
+function beep(freq=660){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=freq;g.gain.setValueAtTime(.1,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.28);o.start();o.stop(c.currentTime+.28)}catch(e){}}
+window.toggleSound=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊':'🔇'};
+window.emote=()=>{emoteUntil=Date.now()+1600;beep(880);toast('💃 Kapai emote!')};
+window.skin=(color,name,cost=0)=>{if(coins<cost){toast(`You need ${cost} coins for ${name}. Keep collecting!`);beep(220);return}if(cost){coins-=cost;save();hud()}bodyMat.color.setHex(color);toast(`✨ ${name} unlocked!`);beep(990);confetti()};
+window.startGame=()=>{$('start').style.display='none';playing=true;toast('🏃 Go, Jacob, go! Follow the track!');beep(880)};
+
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x7dd3fc);scene.fog=new THREE.Fog(0x7dd3fc,55,150);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,300);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;$('app').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x4ade80,1.5));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(20,35,15);sun.castShadow=true;scene.add(sun);
+
+const platforms=[],coins3d=[],pads=[],doors=[];
+function box(x,y,z,w,h,d,color,opts={}){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.65}));
+ m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);
+ if(opts.platform)platforms.push({mesh:m,x,y:y+h/2,z,w,d});
+ return m;
 }
-function draw(){
- let cam=camera();ctx.clearRect(0,0,canvas.width,canvas.height);
- ctx.fillStyle='#8ed081';ctx.fillRect(0,0,canvas.width,canvas.height);
- // checker grass
- for(let x=0;x<WORLD.w;x+=90)for(let y=0;y<WORLD.h;y+=90){if(((x+y)/90)%2===0){ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(x-cam.x,y-cam.y,90,90)}}
- // river
- ctx.strokeStyle='#55b7e8';ctx.lineWidth=74;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-cam.x,620-cam.y);ctx.bezierCurveTo(500-cam.x,480-cam.y,900-cam.x,760-cam.y,1350-cam.x,600-cam.y);ctx.bezierCurveTo(1600-cam.x,510-cam.y,1800-cam.x,650-cam.y,1960-cam.x,560-cam.y);ctx.stroke();
- // track through quests
- ctx.strokeStyle='#f4d58d';ctx.lineWidth=34;ctx.beginPath();ctx.moveTo(150-cam.x,430-cam.y);quests.forEach(q=>ctx.lineTo(q.x-cam.x,q.y-cam.y));ctx.stroke();
- ctx.strokeStyle='rgba(23,50,79,.25)';ctx.lineWidth=3;ctx.setLineDash([12,14]);ctx.beginPath();ctx.moveTo(150-cam.x,430-cam.y);quests.forEach(q=>ctx.lineTo(q.x-cam.x,q.y-cam.y));ctx.stroke();ctx.setLineDash([]);
- trees.forEach(t=>{ctx.font=t.s+'px serif';ctx.textAlign='center';ctx.fillText(t.icon,t.x-cam.x,t.y-cam.y)});
- houses.forEach(h=>{ctx.font='76px serif';ctx.textAlign='center';ctx.fillText(h.icon,h.x-cam.x,h.y-cam.y)});
- berries.forEach(b=>{if(!b.taken){ctx.font='28px serif';ctx.textAlign='center';ctx.fillText('🍇',b.x-cam.x,b.y-cam.y+Math.sin(Date.now()/300+b.x)*3)}});
- quests.forEach((q,i)=>{
-  let x=q.x-cam.x,y=q.y-cam.y;
-  if(i===questIndex&&!finished){ctx.beginPath();ctx.arc(x,y-18,48+Math.sin(Date.now()/220)*7,0,7);ctx.fillStyle='rgba(255,209,102,.55)';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#ffd166';ctx.stroke()}
-  ctx.font='58px serif';ctx.textAlign='center';ctx.fillText(i<questIndex?'⭐':q.icon,x,y);
-  ctx.font='900 17px system-ui';ctx.fillStyle='#17324f';ctx.fillText(q.place,x,y+30);
+function textSprite(text,size=64,color='#17233f',bg='rgba(255,255,255,0.95)'){
+ const c=document.createElement('canvas');c.width=512;c.height=192;let g=c.getContext('2d');
+ g.fillStyle=bg;g.beginPath();g.roundRect(8,28,496,136,36);g.fill();g.lineWidth=10;g.strokeStyle='#17233f';g.stroke();
+ g.fillStyle=color;g.font=`1000 ${size}px system-ui`;g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,98);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(7,2.6,1);return s;
+}
+// World: long obby track heading -Z
+box(0,-1,10,34,2,50,0x65c74d,{platform:true});
+const colours=[0xff4d8d,0x22d3ee,0xffd166,0xa3e635,0xa78bfa,0xfb923c];
+for(let i=0;i<54;i++){
+ const z=-18-i*7.2,x=Math.sin(i*.75)*7,y=0+Math.sin(i*.45)*1.1+(i%9===8?2.2:0);
+ box(x,y,z,7.5,1,6.2,colours[i%colours.length],{platform:true});
+ if(i%6===3){const pad=box(x,y+.65,z,3,.35,3,0x22d3ee,{platform:true});pads.push(pad)}
+ if(i%3!==2)for(let j=-1;j<=1;j++)addCoin(x+j*1.7,y+2,z);
+ if(i%5===0){box(x-9,y+2,z,1.2,5,1.2,0x8b5a2b);const tree=new THREE.Mesh(new THREE.ConeGeometry(2.6,6,8),new THREE.MeshStandardMaterial({color:0x15803d}));tree.position.set(x-9,y+7,z);tree.castShadow=true;scene.add(tree)}
+ if(i%8===4){box(x+10,y+2,z,5,4,5,0xfff7ed);const roof=new THREE.Mesh(new THREE.ConeGeometry(4.4,3,4),new THREE.MeshStandardMaterial({color:0xef4444}));roof.position.set(x+10,y+5.5,z);roof.rotation.y=Math.PI/4;scene.add(roof)}
+}
+function addCoin(x,y,z){
+ const coin=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.16,24),new THREE.MeshStandardMaterial({color:0xffd700,metalness:.65,roughness:.25,emissive:0x664400}));
+ coin.rotation.x=Math.PI/2;coin.position.set(x,y,z);coin.castShadow=true;scene.add(coin);coins3d.push(coin);
+}
+// Gates every 6 platforms
+const gateTypes=['multiply','divide','square','multiply','missing','divide','square','missing','boss'];
+const gateNames=['🐋 Kaikōura','♨️ Thermal Pools','🪂 Queenstown','🐦 Native Bush','🐚 Beach','🐟 The Awa','⛵ City of Sails','🦉 Night Forest','🧺 Whānau Picnic'];
+const gates=[];
+for(let i=0;i<9;i++){
+ const z=-48-i*43.2,x=Math.sin((i*6+4)*.75)*7,y=1;
+ const arch=box(x,y+4.4,z,13,1,1,0x17233f);
+ const label=textSprite(gateNames[i],54);label.position.set(x,y+7,z);scene.add(label);
+ const gate={x,y,z,type:gateTypes[i],doors:[],done:false};
+ [-4.2,0,4.2].forEach((dx,j)=>{
+  const door=box(x+dx,y+2,z,3.4,4.6,.7,colours[(i+j)%colours.length]);
+  const sign=textSprite('?',92);sign.position.set(x+dx,y+3.2,z+1);scene.add(sign);
+  gate.doors.push({mesh:door,sign,x:x+dx,z,value:null});
  });
- // golden arrow to objective
- let q=quests[questIndex];
- if(q&&!finished){let ang=Math.atan2(q.y-player.y,q.x-player.x),ax=player.x-cam.x+Math.cos(ang)*82,ay=player.y-cam.y-58+Math.sin(ang)*82;
-  ctx.save();ctx.translate(ax,ay);ctx.rotate(ang);ctx.font='42px serif';ctx.textAlign='center';ctx.fillText('➡️',0,14);ctx.restore();}
- // Kapai shadow + body
- let px=player.x-cam.x,py=player.y-cam.y,bob=player.moving?Math.abs(Math.sin(Date.now()/110))*9:Math.sin(Date.now()/500)*3;
- ctx.beginPath();ctx.ellipse(px,py+18,34,12,0,0,7);ctx.fillStyle='rgba(0,0,0,.22)';ctx.fill();
- ctx.save();ctx.translate(px,py-bob);ctx.scale(player.dir,1);ctx.font='76px serif';ctx.textAlign='center';ctx.fillText('🥝',0,24);ctx.restore();
- ctx.font='950 18px system-ui';ctx.fillStyle='#fff';ctx.strokeStyle='#17324f';ctx.lineWidth=4;ctx.strokeText('Kapai',px,py-58-bob);ctx.fillText('Kapai',px,py-58-bob);
+ gates.push(gate);
 }
-function loop(){update();draw();requestAnimationFrame(loop)}
-function talk(){let q=quests[questIndex];if(finished)return;if(q&&Math.hypot(q.x-player.x,q.y-player.y)<150)openQuest();else{$('objective').textContent=`🥝 Kapai says: Follow the golden arrow to ${q.label}.`;beep(false);setTimeout(hud,2200)}}
-function choices(ans,spread=6){let s=new Set([ans]);while(s.size<3){let n=ans+rand(-spread,spread);if(n>0&&n!==ans)s.add(n)}return shuffle([...s])}
-function openQuest(){
- if(modalOpen)return;modalOpen=true;answered=false;dealt=0;rows=0;target=null;
- let q=quests[questIndex],level=questIndex>5?2:questIndex>2?1:0;
- if(q.type==='multiply'){let a=rand(2,5+level),b=rand(2,6);current={type:q.type,a,b,answer:a*b}}
- if(q.type==='divide'){let groups=rand(2,5),each=rand(2,5+level);current={type:q.type,total:groups*each,groups,answer:each}}
- if(q.type==='square'||q.type==='boss'){let a=rand(2,5+level);current={type:q.type,a,answer:a*a}}
- if(q.type==='missing'){let groups=rand(2,6),each=rand(2,6);current={type:q.type,total:groups*each,groups,answer:each}}
- $('modal').classList.add('open');renderQuest();
+// Finish picnic
+box(0,1,-455,24,2,24,0xa3e635,{platform:true});
+const finish=textSprite('🎉 PICNIC!',72);finish.position.set(0,8,-455);scene.add(finish);
+
+// Blocky Kapai avatar
+const player=new THREE.Group();scene.add(player);
+const bodyMat=new THREE.MeshStandardMaterial({color:0x8b5a2b,roughness:.7});
+const body=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.7,1.1),bodyMat);body.position.y=1.55;body.castShadow=true;player.add(body);
+const head=new THREE.Mesh(new THREE.BoxGeometry(1.35,1.2,1.15),bodyMat);head.position.y=3;head.castShadow=true;player.add(head);
+const beak=new THREE.Mesh(new THREE.ConeGeometry(.34,1.7,12),new THREE.MeshStandardMaterial({color:0xffd166}));beak.rotation.x=-Math.PI/2;beak.position.set(0,2.9,-1.25);player.add(beak);
+[-.36,.36].forEach(x=>{const eye=new THREE.Mesh(new THREE.BoxGeometry(.2,.28,.08),new THREE.MeshBasicMaterial({color:0x111827}));eye.position.set(x,3.25,-.62);player.add(eye)});
+const pendant=new THREE.Mesh(new THREE.BoxGeometry(.42,.65,.12),new THREE.MeshStandardMaterial({color:0x16a34a,emissive:0x064e3b}));pendant.position.set(0,1.75,-.62);player.add(pendant);
+const arms=[],legs=[];
+[-1,1].forEach(s=>{
+ const arm=new THREE.Mesh(new THREE.BoxGeometry(.42,1.35,.42),bodyMat);arm.position.set(s*1,1.75,0);arm.castShadow=true;player.add(arm);arms.push(arm);
+ const leg=new THREE.Mesh(new THREE.BoxGeometry(.48,.85,.48),new THREE.MeshStandardMaterial({color:0x2563eb}));leg.position.set(s*.42,.42,0);leg.castShadow=true;player.add(leg);legs.push(leg);
+});
+// Pet fantail follows
+const pet=new THREE.Group();const petBody=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),new THREE.MeshStandardMaterial({color:0x111827}));pet.add(petBody);
+const tail=new THREE.Mesh(new THREE.BoxGeometry(.9,.08,.7),new THREE.MeshStandardMaterial({color:0x374151}));tail.position.z=.65;pet.add(tail);scene.add(pet);
+
+let pos=new THREE.Vector3(0,1,16),vel=new THREE.Vector3(),yaw=0,onGround=true,checkpoint=pos.clone();
+const keys={};let joyVec={x:0,y:0};
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){e.preventDefault();jump()}});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function jump(){if(playing&&onGround){vel.y=11.5;onGround=false;beep(520)}}
+$('jumpBtn').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+const joy=$('joy'),knob=$('knob');let joyId=null;
+joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);moveJoy(e)});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)moveJoy(e)});
+joy.addEventListener('pointerup',()=>{joyId=null;joyVec={x:0,y:0};knob.style.transform='translate(0,0)'});
+function moveJoy(e){let r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),max=r.width/2-28;if(d>max){dx*=max/d;dy*=max/d}joyVec={x:dx/max,y:dy/max};knob.style.transform=`translate(${dx}px,${dy}px)`}
+
+function makeQuestion(type){
+ let level=gateIndex>5?2:gateIndex>2?1:0;
+ if(type==='multiply'){let a=rand(2,5+level),b=rand(2,6);return{text:`${a} × ${b} = ?`,hint:`Count ${a} rows of ${b}.`,answer:a*b}}
+ if(type==='divide'){let g=rand(2,5),e=rand(2,5+level);return{text:`${g*e} ÷ ${g} = ?`,hint:`Share ${g*e} fairly between ${g} friends.`,answer:e}}
+ if(type==='square'||type==='boss'){let a=rand(2,5+level);return{text:`${a} squared = ?`,hint:`${a} across and ${a} down.`,answer:a*a}}
+ let g=rand(2,6),e=rand(2,6);return{text:`? × ${g} = ${g*e}`,hint:`Say your ${g} times table.`,answer:e};
 }
-function renderQuest(){
- let q=quests[questIndex],c=current;$('feedback').textContent='';
- $('speech').textContent=`${q.icon} ${q.place}! ${q.mate==='everyone'?'Everyone is here':q.mate+' is here'}. Solve this clue to unlock the next part of the track, Jacob.`;
- if(c.type==='multiply'){$('mode').textContent='⚡ Multiplication power-up';$('question').textContent=`${c.a} × ${c.b} = ?`;$('story').textContent=`Kapai found ${c.a} rows of berries, with ${c.b} in every row.`;$('stage').innerHTML=`<div class="array" style="grid-template-columns:repeat(${c.b},30px)">${'<span class="dot"></span>'.repeat(c.a*c.b)}</div>`;$('tools').innerHTML='<button class="tool" onclick="hint()">💡 Count the rows</button>'}
- if(c.type==='divide'){$('mode').textContent='🍇 Sharing treasure';$('question').textContent=`${c.total} ÷ ${c.groups} = ?`;$('story').textContent=`Share ${c.total} grapes fairly between ${c.groups} friends. How many each?`;drawDivide();$('tools').innerHTML='<button class="tool" onclick="deal()">👉 Deal one to each friend</button><button class="tool" onclick="hint()">💡 Divide means...</button>'}
- if(c.type==='square'||c.type==='boss'){$('mode').textContent=c.type==='boss'?'🏆 Final square challenge':'🟩 Build a square';$('question').textContent=`What is ${c.a} squared?`;$('story').textContent=`Build a square ${c.a} across and ${c.a} down. How many tiles inside?`;drawSquare();$('tools').innerHTML=`<button class="tool" onclick="addRow()">🧱 Add a row of ${c.a}</button><button class="tool" onclick="hint()">💡 Squared means...</button>`}
- if(c.type==='missing'){$('mode').textContent='🔍 Missing-number mystery';$('question').textContent=`? × ${c.groups} = ${c.total}`;$('story').textContent=`Division and multiplication are whānau. What number times ${c.groups} makes ${c.total}?`;$('stage').innerHTML=`<div style="font-size:2.4rem;font-weight:1000">? × ${c.groups} = ${c.total}</div>`;$('tools').innerHTML='<button class="tool" onclick="hint()">💡 Use your times tables</button>'}
- $('answers').innerHTML=choices(c.answer,c.type==='square'||c.type==='boss'?9:6).map(n=>`<button class="answer" onclick="answer(${n},this)">${n}</button>`).join('');
+function setupGate(){
+ if(gateIndex>=gates.length)return;
+ current=makeQuestion(gates[gateIndex].type);gateOpen=false;
+ let vals=new Set([current.answer]);while(vals.size<3){let n=current.answer+rand(-6,6);if(n>0&&n!==current.answer)vals.add(n)}
+ vals=shuffle([...vals]);
+ gates[gateIndex].doors.forEach((d,i)=>{d.value=vals[i];d.mesh.visible=true;
+  const old=d.sign;d.sign=textSprite(String(vals[i]),96);d.sign.position.copy(old.position);scene.remove(old);scene.add(d.sign);d.sign.visible=true});
+ $('question').textContent=current.text;$('question').style.display='block';
+ $('objective').textContent=`🚪 ${gateNames[gateIndex]} gate: Run through the correct answer door!`;
 }
-function drawDivide(){let c=current,left=c.total-dealt*c.groups,plates='';for(let i=0;i<c.groups;i++)plates+=`<div class="plate"><b>Friend ${i+1}</b>${'<span class="item">🍇</span>'.repeat(dealt)}</div>`;$('stage').innerHTML=`<div style="width:100%"><div class="pile">${'🍇'.repeat(left)}</div><b>${left} grapes still to share</b></div>${plates}`}
-function deal(){if(dealt<current.answer){dealt++;drawDivide();$('feedback').textContent=dealt===current.answer?'All shared fairly. Count one plate!':'One for you, one for you...';beep()}}
-function drawSquare(){let c=current,cells='';for(let r=0;r<c.a;r++)for(let col=0;col<c.a;col++)cells+=`<div class="cell ${r<rows?'on':''}"></div>`;$('stage').innerHTML=`<div class="grid" style="grid-template-columns:repeat(${c.a},42px)">${cells}</div>`}
-function addRow(){if(rows<current.a){rows++;drawSquare();$('feedback').textContent=`${rows} row${rows===1?'':'s'} built = ${rows*current.a} tiles so far.`;beep()}}
-function hint(){let c=current;if(c.type==='multiply')$('feedback').textContent=`Count in ${c.b}s, ${c.a} times.`;if(c.type==='divide')$('feedback').textContent='Divide means share fairly. Tap Deal and keep every plate the same.';if(c.type==='square'||c.type==='boss')$('feedback').textContent=`Squared uses the number twice: ${c.a} across and ${c.a} down.`;if(c.type==='missing')$('feedback').textContent=`Say your ${c.groups} times table until you reach ${c.total}.`}
-function answer(n,btn){
- if(answered)return;
- if(n===current.answer){answered=true;stars++;streak++;btn.classList.add('good');beep(true);confetti();save();hud();
-  $('feedback').textContent=['Ka pai! The track is unlocked!','YES! Clue cracked!','Brilliant explorer brain!'][rand(0,2)]+(streak>=3?` ${streak} in a row! 🔥`:'');
-  document.querySelectorAll('.answer').forEach(b=>b.disabled=true);
-  $('tools').innerHTML=`<button class="primary" onclick="closeQuest()">${questIndex===quests.length-1?'🎉 Join the picnic':'Keep walking ➜'}</button>`;
- }else{streak=0;btn.classList.add('bad');btn.disabled=true;beep(false);hud();$('feedback').textContent='Good try, explorer. Use the picture or hint and try again.'}
+function openGate(){
+ gateOpen=true;stars++;coins+=15;save();hud();confetti();beep(990);
+ gates[gateIndex].doors.forEach(d=>{d.mesh.visible=false;d.sign.visible=false});
+ checkpoint=new THREE.Vector3(gates[gateIndex].x,3,gates[gateIndex].z-5);
+ toast('⭐ Correct! +15 coins. Gate open!');gateIndex++;hud();
+ if(gateIndex>=gates.length){$('question').style.display='none';$('objective').textContent='🎉 Final run to the whānau picnic!'}
+ else setTimeout(setupGate,700);
 }
-function closeQuest(){
- $('modal').classList.remove('open');modalOpen=false;questIndex++;
- if(questIndex>=quests.length){finished=true;confetti();$('objective').textContent='🏆 You did it, Jacob! Kapai reached the whānau picnic with Tamatea, Pipi and Uncle Slim.'}
- hud();
+function wrongDoor(){beep(180);toast(`🤔 Good try! Hint: ${current.hint}`);pos.z+=5;vel.z=6}
+function confetti(){let box=$('confetti');box.innerHTML='';for(let i=0;i<60;i++){let s=document.createElement('i');s.textContent=['⭐','🎉','🪙','🥝'][rand(0,3)];s.style.left=rand(0,100)+'vw';s.style.animationDelay=Math.random()*.5+'s';box.appendChild(s)}setTimeout(()=>box.innerHTML='',2700)}
+
+setupGate();hud();
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.033),t=clock.elapsedTime;
+ if(playing){
+  let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joyVec.x;
+  let iz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joyVec.y;
+  let m=Math.hypot(ix,iz);if(m>1){ix/=m;iz/=m}
+  const speed=keys.shift?13:9;
+  pos.x+=ix*speed*dt;pos.z+=iz*speed*dt;
+  if(ix||iz)yaw=Math.atan2(ix,iz)+Math.PI;
+  vel.y-=27*dt;pos.y+=vel.y*dt;onGround=false;
+  let best=-999;
+  platforms.forEach(p=>{if(Math.abs(pos.x-p.x)<=p.w/2+.35&&Math.abs(pos.z-p.z)<=p.d/2+.35&&p.y<=pos.y+1.2&&p.y>best)best=p.y});
+  if(best>-999&&pos.y<=best+.05&&vel.y<=0){pos.y=best;vel.y=0;onGround=true;
+   pads.forEach(pad=>{if(Math.abs(pos.x-pad.position.x)<1.8&&Math.abs(pos.z-pad.position.z)<1.8){vel.y=17;onGround=false;toast('🌀 BOING! Speed pad!');beep(760)}});
+  }
+  if(pos.y<-12){pos.copy(checkpoint);vel.set(0,0,0);toast('🥝 Kapai respawned at the checkpoint!');beep(240)}
+  coins3d.forEach(c=>{c.rotation.z+=dt*4;if(c.visible&&c.position.distanceTo(new THREE.Vector3(pos.x,pos.y+1.6,pos.z))<1.7){c.visible=false;coins++;save();hud();beep(880);if(coins%25===0)toast(`🪙 ${coins} coins! Skin shop time?`)}});
+  let gate=gates[gateIndex];
+  if(gate&&!gateOpen&&Math.abs(pos.z-gate.z)<1.1){
+   let door=gate.doors.find(d=>Math.abs(pos.x-d.x)<1.7);
+   if(door){if(door.value===current.answer)openGate();else wrongDoor()}
+  }
+  if(pos.z<-445&&gateIndex>=gates.length&&playing){playing=false;stars+=5;save();hud();confetti();$('objective').textContent='🏆 YOU WIN, JACOB! Kapai reached the picnic! +5 stars!';toast('🎉 Ka pai! Refresh to play again, or keep exploring.');playing=true}
+ }
+ player.position.copy(pos);
+ let moving=playing&&(keys.w||keys.a||keys.s||keys.d||keys.arrowup||keys.arrowdown||keys.arrowleft||keys.arrowright||Math.hypot(joyVec.x,joyVec.y)>.15);
+ player.rotation.y=yaw+(Date.now()<emoteUntil?Math.sin(t*18)*.8:0);
+ let swing=moving?Math.sin(t*13)*.75:0;arms[0].rotation.x=swing;arms[1].rotation.x=-swing;legs[0].rotation.x=-swing;legs[1].rotation.x=swing;
+ if(Date.now()<emoteUntil){arms[0].rotation.z=2.4+Math.sin(t*16)*.5;arms[1].rotation.z=-2.4-Math.sin(t*16)*.5}else{arms[0].rotation.z=.12;arms[1].rotation.z=-.12}
+ pet.position.set(pos.x+2.2,pos.y+3.4+Math.sin(t*5)*.35,pos.z+2.4);pet.rotation.y=yaw;
+ camera.position.lerp(new THREE.Vector3(pos.x,pos.y+10,pos.z+17),.08);camera.lookAt(pos.x,pos.y+2.4,pos.z-8);
+ renderer.render(scene,camera);
 }
-function confetti(){let box=$('confetti');box.innerHTML='';for(let i=0;i<55;i++){let s=document.createElement('i');s.textContent=['⭐','🎉','🥝','🍇'][rand(0,3)];s.style.left=rand(0,100)+'vw';s.style.animationDelay=Math.random()*.5+'s';box.appendChild(s)}setTimeout(()=>box.innerHTML='',2700)}
-hud();loop();
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script>
 </body>
 </html>

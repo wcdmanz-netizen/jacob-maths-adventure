@@ -1,15 +1,17 @@
-# Kapai's Great Maths Adventure
+# Kapai Obby: Maths Adventure
 
-The immersive fork of Kapai's Maths Quest, made for Jacob, age seven.
+The immersive fork of Kapai's Maths Quest, made for Jacob, age seven, who loves Roblox-style games.
 
-Walk Kapai the Kiwi around a top-down Aotearoa world with arrow keys, WASD, tap-to-walk, or drag-to-steer. Collect berries, follow the golden arrow, meet Tamatea, Pipi and Uncle Slim, and solve maths clues to unlock the track to the whānau picnic:
+Run and jump a blocky Kapai avatar through a 3D obby world:
 
-- Multiplication power-ups with berry arrays
-- Division as sharing grapes fairly, dealing one to each friend
-- Square numbers by building squares row by row
-- Missing-number mysteries linking multiplication and division
-- Stars, streaks, sounds and confetti
+- WASD / arrow keys + space, or mobile joystick + jump button
+- Collect coins, bounce on pads, respawn at checkpoints
+- A pet fantail follows Kapai
+- Maths gates: run through the correct answer door
+- Multiplication power-ups, division as sharing, square numbers, missing-number mysteries
+- Unlock pink, galaxy and golden Kapai skins with coins
+- Emote button, stars, sounds and confetti
 
-No timers. Wrong answers are clues, not failures.
+No timers, no purchases, no chat. Wrong doors give a hint and bounce Kapai back for another try.
 
 Play it through GitHub Pages, or open `index.html` in a browser.
