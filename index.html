@@ -94,11 +94,11 @@ function textSprite(text,size=64,color='#17233f',bg='rgba(255,255,255,0.95)'){
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(7,2.6,1);return s;
 }
 // World: long obby track heading -Z
-box(0,-1,10,34,2,50,0x65c74d,{platform:true});
+box(0,-1,10,42,2,54,0x65c74d,{platform:true});
 const colours=[0xff4d8d,0x22d3ee,0xffd166,0xa3e635,0xa78bfa,0xfb923c];
 for(let i=0;i<54;i++){
  const z=-18-i*7.2,x=Math.sin(i*.75)*7,y=0+Math.sin(i*.45)*1.1+(i%9===8?2.2:0);
- box(x,y,z,7.5,1,6.2,colours[i%colours.length],{platform:true});
+ box(x,y,z,11,1,7,colours[i%colours.length],{platform:true});
  if(i%6===3){const pad=box(x,y+.65,z,3,.35,3,0x22d3ee,{platform:true});pads.push(pad)}
  if(i%3!==2)for(let j=-1;j<=1;j++)addCoin(x+j*1.7,y+2,z);
  if(i%5===0){box(x-9,y+2,z,1.2,5,1.2,0x8b5a2b);const tree=new THREE.Mesh(new THREE.ConeGeometry(2.6,6,8),new THREE.MeshStandardMaterial({color:0x15803d}));tree.position.set(x-9,y+7,z);tree.castShadow=true;scene.add(tree)}
@@ -114,12 +114,12 @@ const gateNames=['🐋 Kaikōura','♨️ Thermal Pools','🪂 Queenstown','🐦
 const gates=[];
 for(let i=0;i<9;i++){
  const z=-48-i*43.2,x=Math.sin((i*6+4)*.75)*7,y=1;
- const arch=box(x,y+4.4,z,13,1,1,0x17233f);
- const label=textSprite(gateNames[i],54);label.position.set(x,y+7,z);scene.add(label);
+ const arch=box(x,y+6.8,z,19,1.2,1.2,0x17233f);
+ const label=textSprite(gateNames[i],54);label.position.set(x,y+9.4,z);label.scale.set(9.5,3.6,1);scene.add(label);
  const gate={x,y,z,type:gateTypes[i],doors:[],done:false};
- [-4.2,0,4.2].forEach((dx,j)=>{
-  const door=box(x+dx,y+2,z,3.4,4.6,.7,colours[(i+j)%colours.length]);
-  const sign=textSprite('?',92);sign.position.set(x+dx,y+3.2,z+1);scene.add(sign);
+ [-6.2,0,6.2].forEach((dx,j)=>{
+  const door=box(x+dx,y+3.1,z,5.4,7,.8,colours[(i+j)%colours.length]);
+  const sign=textSprite('?',110);sign.scale.set(6.4,2.4,1);sign.position.set(x+dx,y+4.6,z+1);scene.add(sign);
   gate.doors.push({mesh:door,sign,x:x+dx,z,value:null});
  });
  gates.push(gate);
@@ -170,7 +170,7 @@ function setupGate(){
  let vals=new Set([current.answer]);while(vals.size<3){let n=current.answer+rand(-6,6);if(n>0&&n!==current.answer)vals.add(n)}
  vals=shuffle([...vals]);
  gates[gateIndex].doors.forEach((d,i)=>{d.value=vals[i];d.mesh.visible=true;
-  const old=d.sign;d.sign=textSprite(String(vals[i]),96);d.sign.position.copy(old.position);scene.remove(old);scene.add(d.sign);d.sign.visible=true});
+  const old=d.sign;d.sign=textSprite(String(vals[i]),110);d.sign.scale.set(6.4,2.4,1);d.sign.position.copy(old.position);scene.remove(old);scene.add(d.sign);d.sign.visible=true});
  $('question').textContent=current.text;$('question').style.display='block';
  $('objective').textContent=`🚪 ${gateNames[gateIndex]} gate: Run through the correct answer door!`;
 }
@@ -206,7 +206,7 @@ function animate(){
   coins3d.forEach(c=>{c.rotation.z+=dt*4;if(c.visible&&c.position.distanceTo(new THREE.Vector3(pos.x,pos.y+1.6,pos.z))<1.7){c.visible=false;coins++;save();hud();beep(880);if(coins%25===0)toast(`🪙 ${coins} coins! Skin shop time?`)}});
   let gate=gates[gateIndex];
   if(gate&&!gateOpen&&Math.abs(pos.z-gate.z)<1.1){
-   let door=gate.doors.find(d=>Math.abs(pos.x-d.x)<1.7);
+   let door=gate.doors.find(d=>Math.abs(pos.x-d.x)<2.8);
    if(door){if(door.value===current.answer)openGate();else wrongDoor()}
   }
   if(pos.z<-445&&gateIndex>=gates.length&&playing){playing=false;stars+=5;save();hud();confetti();$('objective').textContent='🏆 YOU WIN, JACOB! Kapai reached the picnic! +5 stars!';toast('🎉 Ka pai! Refresh to play again, or keep exploring.');playing=true}
